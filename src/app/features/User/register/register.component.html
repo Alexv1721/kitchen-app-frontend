@@ -1,0 +1,268 @@
+<div class="dating-container">
+  <div class="dating-card">
+    <div class="card-header">
+      <div class="logo-section">
+        <i class="fas fa-heart heartbeat-icon"></i>
+        <h1>Welcome <span>{{id=='1'?'chef':''}}</span></h1>
+      </div>
+      <div class="step-indicator" [ngStyle]="{display:id=='0'?'none':''}" >
+        <div class="step-wrapper">
+          <div class="step-dot" [class.active]="step >= 1" [class.completed]="step > 1">
+            <span *ngIf="step > 1"><i class="fas fa-check"></i></span>
+            <span *ngIf="step === 1">1</span>
+          </div>
+          <div class="step-line" [class.active]="step > 1"></div>
+          <div class="step-dot" [class.active]="step >= 2" [class.completed]="step > 2">
+            <span *ngIf="step > 2"><i class="fas fa-check"></i></span>
+            <span *ngIf="step === 2">2</span>
+          </div>
+          <div class="step-line" [class.active]="step > 2"></div>
+          <div class="step-dot" [class.active]="step >= 3">
+            <span>3</span>
+          </div>
+        </div>
+        <div class="step-labels">
+          <span>About You</span>
+          <span>Your Dishes</span>
+          <span>Final Touch</span>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="form" class="dating-form">
+
+
+      <div *ngIf="step === 1" class="step-content fade-in">
+        <div class="input-group" [ngStyle]="{display:id=='0'?'none':''}" >
+          <label><i class="fas fa-hashtag"></i> Channel Name</label>
+          <input 
+            type="text" 
+            formControlName="Channelname" 
+            placeholder="e.g., ChefAlex"
+            [class.error]="form.get('Channelname')?.invalid && form.get('Channelname')?.touched">
+          <div class="error-msg" *ngIf="form.get('Channelname')?.touched && form.get('Channelname')?.errors?.['required']">
+            Channel name is required
+          </div>
+          <div class="error-msg" *ngIf="form.get('Channelname')?.touched && form.get('Channelname')?.errors?.['minlength']">
+            At least 3 characters
+          </div>
+        </div>
+ <div class="input-group" [ngStyle]="{display:id=='1'?'none':''}" >
+          <label><i class="fas fa-hashtag"></i> User Name</label>
+          <input 
+            type="text" 
+            formControlName="name" 
+            placeholder="e.g. Alex"
+            [class.error]="form.get('name')?.invalid && form.get('name')?.touched">
+          <div class="error-msg" *ngIf="form.get('name')?.touched && form.get('name')?.errors?.['required']">
+            Channel name is required
+          </div>
+          <div class="error-msg" *ngIf="form.get('Channelname')?.touched && form.get('name')?.errors?.['minlength']">
+            At least 3 characters
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fas fa-envelope"></i> Email</label>
+          <input 
+            type="email" 
+            formControlName="email" 
+            placeholder="hello@gamil.com"
+            [class.error]="form.get('email')?.invalid && form.get('email')?.touched">
+          <div class="error-msg" *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['required']">
+            Email is required
+          </div>
+          <div class="error-msg" *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['email']">
+            Enter a valid email
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <input 
+            type="password" 
+            formControlName="password" 
+            placeholder="Create a strong password"
+            [class.error]="form.get('password')?.invalid && form.get('password')?.touched">
+          <div class="error-msg" *ngIf="form.get('password')?.touched && form.get('password')?.errors?.['required']">
+            Password is required
+          </div>
+          <div class="error-msg" *ngIf="form.get('password')?.touched && form.get('password')?.errors?.['minlength']">
+            Minimum 8 characters
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fas fa-check-circle"></i> Confirm Password</label>
+          <input 
+            type="password" 
+            formControlName="confirmPassword" 
+            placeholder="Confirm your password"
+            [class.error]="form.hasError('passwordMismatch') && form.get('confirmPassword')?.touched">
+          <div class="error-msg" *ngIf="form.hasError('passwordMismatch') && form.get('confirmPassword')?.touched">
+            Passwords do not match
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fas fa-phone"></i> Phone Number</label>
+          <input 
+            type="tel" 
+            formControlName="contactNo" 
+            placeholder="10 digit mobile number"
+            [class.error]="form.get('contactNo')?.invalid && form.get('contactNo')?.touched">
+          <div class="error-msg" *ngIf="form.get('contactNo')?.touched && form.get('contactNo')?.errors?.['required']">
+            Phone number required
+          </div>
+          <div class="error-msg" *ngIf="form.get('contactNo')?.touched && (form.get('contactNo')?.errors?.['minlength'] || form.get('contactNo')?.errors?.['maxlength'])">
+            Enter exactly 10 digits
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label><i class="fas fa-map-marker-alt"></i> Address</label>
+          <textarea 
+            formControlName="address" 
+            rows="2" 
+            placeholder="Where are you from?"
+            [class.error]="form.get('address')?.invalid && form.get('address')?.touched"></textarea>
+          <div class="error-msg" *ngIf="form.get('address')?.touched && form.get('address')?.errors?.['required']">
+            Address is required
+          </div>
+        </div>
+
+        <div class="btn-group step-buttons">
+          
+          <button [ngStyle]="{display:id=='0'?'none':'inline'}" type="button" class="btn-next" (click)="next()">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+          <button type="button" [ngStyle]="{display:id=='0'?'none':'inline'}"  class="btn-back" disabled>Back</button>
+   <button type="button" [ngStyle]="{display:id=='1'?'none':'inline'}"  class="btn-submit" (click)="submit('0')" [disabled]="!isStep3Valid()">
+            <i class="fas fa-heart"></i> Submit
+          </button>
+        </div>
+      </div>
+
+
+      <div [ngStyle]="{display:id=='0'?'none':''}" *ngIf="step === 2" class="step-content fade-in" formArrayName="foods">
+        <div class="foods-header">
+          <h3><i class="fas fa-utensils"></i> Your Signature Dishes</h3>
+          <button type="button" class="btn-add-food" (click)="addFood()">
+            <i class="fas fa-plus"></i> Add Dish
+          </button>
+        </div>
+
+        <div *ngIf="foods.controls.length === 0" class="empty-foods">
+          <i class="fas fa-pizza-slice"></i>
+          <p>No dishes yet. Click "Add Dish" to share your recipes!</p>
+        </div>
+
+        <div *ngFor="let food of foods.controls; let i=index" [formGroupName]="i" class="food-card">
+          <div class="food-header">
+            <span class="food-number">Dish #{{ i + 1 }}</span>
+            <button type="button" class="btn-remove-food" (click)="removeFood(i)" *ngIf="foods.controls.length > 0">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+
+          <div class="input-group">
+            <label><i class="fas fa-egg"></i> Food Name</label>
+            <input 
+              type="text" 
+              formControlName="foodName" 
+              placeholder="e.g., Spaghetti Carbonara"
+              [class.error]="food.get('foodName')?.invalid && food.get('foodName')?.touched">
+            <div class="error-msg" *ngIf="food.get('foodName')?.touched && food.get('foodName')?.errors?.['required']">
+              Food name is required
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label><i class="fas fa-book-open"></i> Recipe / Instructions</label>
+            <textarea 
+              formControlName="recipe" 
+              rows="2" 
+              placeholder="How to make it? Share your secret recipe..."></textarea>
+          </div>
+
+          <div class="ingredients-section">
+            <div class="ingredients-header">
+              <label><i class="fas fa-carrot"></i> Ingredients</label>
+              <button type="button" class="btn-add-ingredient" (click)="addIngredient(i)">
+                <i class="fas fa-plus-circle"></i> Add Ingredient
+              </button>
+            </div>
+
+            <div formArrayName="ingredients">
+              <div *ngFor="let ing of getIngredients(i).controls; let j=index" [formGroupName]="j" class="ingredient-row">
+                <input 
+                  type="text" 
+                  formControlName="name" 
+                  placeholder="Ingredient name"
+                  [class.error]="ing.get('name')?.invalid && ing.get('name')?.touched">
+                <input 
+                  type="text" 
+                  formControlName="quantity" 
+                  placeholder="Qty (e.g., 200g)">
+                <button type="button" class="btn-remove-ing" (click)="removeIngredient(i, j)">
+                  <i class="fas fa-times-circle"></i>
+                </button>
+              </div>
+              <div class="error-msg" *ngIf="getIngredients(i).controls.length === 0">
+                Add at least one ingredient ✨
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group step-buttons">
+
+          <button type="button" class="btn-next" (click)="next()">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+                    <button type="button" class="btn-back" (click)="prev()">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="step === 3" class="step-content fade-in">
+        <div class="bio-section">
+          <div class="input-group">
+            <label><i class="fas fa-user-astronaut"></i> Bio <span>(Optional, but makes you shine!)</span></label>
+            <textarea 
+              formControlName="bio" 
+              rows="4" 
+              placeholder="Tell us about your cooking journey, your passion, or what makes your dishes special... 🌟"></textarea>
+          </div>
+
+          <div class="upload-section">
+            <label><i class="fas fa-camera"></i> Profile Picture</label>
+            <div class="file-upload-wrapper" (click)="fileInput.click()">
+              <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" style="display: none">
+           <div class="upload-area" [class.has-image]="selectedImage">
+  <i class="fas fa-cloud-upload-alt" *ngIf="!selectedImage"></i>
+
+  <img *ngIf="selectedImage" [src]="selectedImage" class="preview-img">
+
+  <p *ngIf="!selectedImage">Click to upload your photo</p>
+  <p *ngIf="selectedImage" class="change-text">Click to change</p>
+</div>
+            </div>
+            <small class="upload-hint">JPG, PNG or GIF (max 5MB)</small>
+          </div>
+        </div>
+
+        <div class="btn-group step-buttons">
+          
+          <button type="button" class="btn-submit" (click)="submit('1')" [disabled]="!isStep3Valid()">
+            <i class="fas fa-heart"></i> Submit
+          </button>
+          <button type="button" class="btn-back" (click)="prev()">
+            <i class="fas fa-arrow-left"></i> Back
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

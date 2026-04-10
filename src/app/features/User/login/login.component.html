@@ -1,0 +1,27 @@
+<form #f="ngForm" class="login" (ngSubmit)="submitLogin()">
+  <input 
+    type="email" 
+    name="email" 
+    [(ngModel)]="model.email"
+    placeholder="Enter the email"
+    required
+    email
+  >
+  <span class="err" >
+    Enter a valid email
+  </span>
+
+  <input 
+    type="password" 
+    name="password" 
+    [(ngModel)]="model.password"
+    placeholder="Enter password"
+    required
+    minlength="6"
+  >
+  <span class="err" >
+    Password must be at least 6 characters
+  </span>
+
+  <button type="submit" style="padding: 20px;">Submit</button>
+</form>
